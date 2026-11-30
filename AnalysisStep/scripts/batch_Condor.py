@@ -97,7 +97,7 @@ class MyBatchManager:
                                 help="full path of /eos/user area to transfer output files, in the respective PROD/Chunk subfolders. Note that log files will still be sent back to the submission folder.",)
 
         self.parser_.add_option("-M", "--max_materialize", dest="max_materialize",
-                                default=200,
+                                default=400,
                                 help="cap the number of concurrently running jobs to mitigate load on AFS or /eos mount",)
 
         self.parser_.add_option("-a", "--add-variables", dest="variables",
@@ -216,7 +216,7 @@ class MyBatchManager:
 
        transfer = "output_destination = root://eosuser.cern.ch/"+eosTransferPath+"/$(directory)" if eosTransferPath != "" else ""
 
-       if self.options.max_materialize > 0 :
+       if int(self.options.max_materialize) > 0 :
            materialize = 'max_materialize = '+str(self.options.max_materialize)
            if self.eosSubmit and transfer == "" : # eossubmit schedd has a bug with setting relative paths with late materialization
                transfer = f"output_destination = root://eosuser.cern.ch/{mainDir}/$(directory)"
@@ -252,7 +252,7 @@ x509userproxy           = {home}/x509up_u{uid}
 #cf. https://www-auth.cs.wisc.edu/lists/htcondor-users/2010-September/msg00009.shtml
 periodic_remove         = JobStatus == 5
 
-transfer_input_files = run_cfg.py
+transfer_input_files = run_cfg.py, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/br.sm1, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/br.sm2, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/ffwarn.dat, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/input.DAT, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/process.DAT
 transfer_output_files = log.txt.gz, exitStatus.txt, ZZ4lAnalysis.root
 {transfer}
 {materialize}
@@ -611,5 +611,6 @@ if __name__ == '__main__':
     listOfNames = [comp.name for comp in splitComponents]
 
     batchManager.PrepareJobs( listOfValues, listOfNames )
+    print(f"{len(splitComponents)} Chunks created in {batchManager.outputDir_}")
 
 

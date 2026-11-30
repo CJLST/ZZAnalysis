@@ -46,6 +46,9 @@ git clone https://github.com/JHUGen/JHUGenMELA.git JHUGenMELA
 #(cd JHUGenMELA; git checkout -b from-v243 v2.4.3; ./setup.sh)
 (cd JHUGenMELA; git fetch origin pull/78/head:v243_PR78; git checkout v243_PR78; ./setup.sh) # Silence warnings
 
+#Set MELA inputs files as readonly, to prevent issue with FORTRAN opening them R/W by default
+(cd JHUGenMELA/MELA/data; chmod a-w input.DAT ffwarn.dat process.DAT br.sm1 br.sm2)
+
 #MELA Analytics
 git clone https://github.com/MELALabs/MelaAnalytics.git
 (cd MelaAnalytics; git checkout -b from-v23 v2.3; ./setup.sh)
