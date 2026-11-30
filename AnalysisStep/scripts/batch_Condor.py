@@ -252,7 +252,7 @@ x509userproxy           = {home}/x509up_u{uid}
 #cf. https://www-auth.cs.wisc.edu/lists/htcondor-users/2010-September/msg00009.shtml
 periodic_remove         = JobStatus == 5
 
-transfer_input_files = run_cfg.py, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/br.sm1, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/br.sm2, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/ffwarn.dat, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/input.DAT, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/process.DAT
+transfer_input_files = {mainDir}/$(directory)/run_cfg.py, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/br.sm1, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/br.sm2, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/ffwarn.dat, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/input.DAT, $ENV(CMSSW_BASE)/src/JHUGenMELA/MELA/data/process.DAT
 transfer_output_files = log.txt.gz, exitStatus.txt, ZZ4lAnalysis.root
 {transfer}
 {materialize}
