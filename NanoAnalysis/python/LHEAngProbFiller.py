@@ -31,6 +31,7 @@ class LHEAngProbFiller(Module):
         self.out.branch("LHEMela_Phi", "F", limitedPrecision=16, title="In the Higgs' rest frame, phi is the angle between the planes formed by the decay products of the two Z bosons.")
         self.out.branch("LHEMela_costhetastar", "F", limitedPrecision=16, title="In the Higgs' rest frame, theta_star is the angle between the beamline and the momentum of one of the Higgs' decay products.")
         self.out.branch("LHEMela_Phi1", "F", limitedPrecision=16, title="In the Higgs' rest frame, phi_1 is the angle between the decay plane of Z1 and the beamline.")
+        self.out.branch("LHEMela_ZZmass", "F", limitedPrecision=16, title="Generated m4l at LHE level.")
         if self.MELASettings != None: 
             self.ProbHelper.bookProbs(wrappedOutputTree)
 
@@ -124,6 +125,7 @@ class LHEAngProbFiller(Module):
         self.out.fillBranch("LHEMela_Phi", Phi)
         self.out.fillBranch("LHEMela_Phi1", Phi1)
         self.out.fillBranch("LHEMela_costhetastar", costhetastar)
+        self.out.fillBranch("LHEMela_ZZmass", daughters.MTotal())
 
         self.MELA.resetInputEvent()
 

@@ -135,30 +135,30 @@ class weightFiller(Module):
 
         ### QCD weights for ggH, ggZZ
         if self.APPLY_K_NNLOQCD_ZZGG :
-            KFactor_QCD_ggZZ_Nominal = self.spkfactor_ggzz[0](event.GenZZ_mass)
+            KFactor_QCD_ggZZ_Nominal = self.spkfactor_ggzz[0](event.LHEMela_ZZmass)
 
-            KFactor_QCD_ggZZ_PDF = self.spkfactor_ggzz[1](event.GenZZ_mass)
-            KFactor_QCD_ggZZ_aS = self.spkfactor_ggzz[2](event.GenZZ_mass)
-            KFactor_QCD_ggZZ_QCD = self.spkfactor_ggzz[3](event.GenZZ_mass)
+            KFactor_QCD_ggZZ_PDF = self.spkfactor_ggzz[1](event.LHEMela_ZZmass)
+            KFactor_QCD_ggZZ_aS = self.spkfactor_ggzz[2](event.LHEMela_ZZmass)
+            KFactor_QCD_ggZZ_QCD = self.spkfactor_ggzz[3](event.LHEMela_ZZmass)
 
         if self.APPLY_K_NNLOQCD_NLOEW_ZZQQB:
             KFactor_ZZQQB_Nominal = self.evalSpline(
-                event.LHEMela_costhetastar,event.GenZZ_mass, 0
+                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 0
             )
             KFactor_ZZQQB_QCD_up = self.evalSpline(
-                event.LHEMela_costhetastar,event.GenZZ_mass, 1
+                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 1
             )
             KFactor_ZZQQB_QCD_dn = self.evalSpline(
-                event.LHEMela_costhetastar,event.GenZZ_mass, 2
+                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 2
             )
             KFactor_ZZQQB_EW = self.evalSpline(
-                event.LHEMela_costhetastar,event.GenZZ_mass, 3
+                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 3
             )
             KFactor_ZZQQB_smoothing = self.evalSpline(
-                event.LHEMela_costhetastar,event.GenZZ_mass, 4
+                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 4
             )
             KFactor_ZZQQB_aS = self.evalSpline(
-                event.LHEMela_costhetastar,event.GenZZ_mass, 5
+                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 5
             )
 
 
