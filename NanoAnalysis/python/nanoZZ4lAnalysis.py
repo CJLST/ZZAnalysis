@@ -60,8 +60,8 @@ IsSIGNAL = getConf("IsSIGNAL", False)
 ADD_ALLEVENTS = getConf("ADD_ALLEVENTS", IsSIGNAL) # if true, add a separate tree with gen-level variables for all events (not just those passing the candidate selection); by default, this is done for signal samples
 
 # Add LHE angles and probabilities. This is in general the case whenever ADD_ALLEVENTS is true (ie for signals)
-# This is also generally true when APPLY_K_NNLOQCD_NLOEW_ZZQQB is applied
-ADD_LHE_PROB = getConf("ADD_LHE_PROB", ADD_ALLEVENTS or APPLY_K_NNLOQCD_NLOEW_ZZQQB)
+# This is also necessary when qqZZ and ggZZ k-factors have to be computed since they are parametrized as a function of LHE-level angles and 4l mass.
+ADD_LHE_PROB = getConf("ADD_LHE_PROB", ADD_ALLEVENTS or APPLY_K_NNLOQCD_NLOEW_ZZQQB or APPLY_K_NNLOQCD_ZZGG!=0)
 JES_SPLITTING = getConf("JES_SPLITTING", True) # Whether to split JES variations into 11 components (if false, only up/down variations are produced, by summing all components in quadrature)
 COMPUTE_JET_VARIATIONS_MELA = getConf("COMPUTE_JET_VARIATIONS_MELA", False) # Compute MELA probabilities for JES/JER shifted jets
 
