@@ -46,25 +46,23 @@ class lepDataMCWeight(Module):
     def getLepSF(self, lep):
         '''Return lepton efficiency scale factor'''
 
+        if not lep.ZZFullSel :
+            # SFs are corrections for the selection efficiency: they should not be applied to leptons not passing ID/SIP/Iso, or outside pt/eta acceptance.
+            return 1., 0.
+
         myLepID = abs(lep.pdgId)
         mySCeta = lep.eta
-        isCrack = False # FIXME: isGap() is not available in nanoAODs, and cannot be recomputed easily based on eta, phi. We thus use the non-gap SFs for all electrons.
-        isHoleBPix = False  # default
+        isCrack = False # FIXME: isGap() was used in Run2 HZZ electron ID SF, but is not available in nanoAODs, and cannot be recomputed easily based on eta, phi. We thus use the non-gap SFs for all electrons.
 
         if myLepID==11 :
             mySCeta = lep.eta + lep.deltaEtaSC # Use the SC eta and not the electron eta
-
-        # Deal with very rare cases when SCeta is out of 2.5 bounds
-        mySCeta = min(mySCeta,2.49)
-        mySCeta = max(mySCeta,-2.49)
+            # Deal with very rare cases when SCeta is out of 2.5 bounds
+            mySCeta = min(mySCeta,2.49)
+            mySCeta = max(mySCeta,-2.49)
 
         pair = self.lepSFHelper.getSF(myLepID, lep.pt, lep.eta, mySCeta, lep.phi, isCrack)
         SF = pair.first
         SFerror = pair.second
 
-        # Add a protection for leptons outside standard acceptance (pt<5/7 for mu/ele or |eta|>2.4 for mu) which get SF=0 and SFError = nan, since they may be still
-        # be used for dedicated studies
-        if SF==0 :
-            SF, SFerror = 1., 0.5
         return SF, SFerror
       

@@ -30,7 +30,6 @@ Jump to:
 | [**Jet**](#jet) | slimmedJetsPuppi, i.e. ak4 PFJets Puppi with JECs applied, after basic selection (pt > 15) |
 | [**JetLeadingIdx**](#jetleadingidx) | index of leading jet after cleaning |
 | [**JetSubleadingIdx**](#jetsubleadingidx) | index of subleading jet after cleaning |
-| [**KFactor**](#kfactor) | EW k-factor for qqZZ |
 | [**LHEMela**](#lhemela) | In the Higgs" rest frame, theta_1 is the angle between the momentum of Z1 and the momentum of one of its decay products. |
 | [**LHEPart**](#lhepart) | PDG ID of LHE particles |
 | [**LHEPdfWeight**](#lhepdfweight) | LHE pdf variation weights (w_var / w_nominal) for LHA IDs 325300 - 325402 |
@@ -49,6 +48,7 @@ Jump to:
 | [**ZLLbestSSIdx**](#zllbestssidx) | best candidate for the SS CR |
 | [**ZZCand**](#zzcand) | ZZ candidates passing the full H4l selection |
 | [**bestCandIdx**](#bestcandidx) | Index of seleced ZZCand candidate in the event |
+| [**bestZ**](#bestz) | data/MC efficiency correction weight for best Z in the event |
 | [**bestZIdx**](#bestzidx) | Best Z in the event (mass closest to mZ) |
 | [**event**](#event) | event/l |
 | [**genWeight**](#genweight) | generator weight |
@@ -75,15 +75,9 @@ Jump to:
 | **Electron_ZZRelaxedIdNoSIP** | Bool_t| pass H4l relaxed ID without SIP (widest subset of cuts commont to all CRs) |
 | **Electron_charge** | Int_t| electric charge |
 | **Electron_convVeto** | Bool_t| pass conversion veto |
-| **Electron_cutBased** | UChar_t| cut-based ID RunIII Winter22 (0:fail, 1:veto, 2:loose, 3:medium, 4:tight) |
-| **Electron_cutBased_HEEP** | Bool_t| cut-based HEEP ID |
 | **Electron_dataMC** | Float_t| data/MC correction |
 | **Electron_dataMCUnc** | Float_t| data/MC correction relative uncertainty |
 | **Electron_deltaEtaSC** | Float_t| delta eta (SC,ele) with sign |
-| **Electron_dr03EcalRecHitSumEt** | Float_t| Non-PF Ecal isolation within a delta R cone of 0.3 with electron pt > 35 GeV |
-| **Electron_dr03HcalDepth1TowerSumEt** | Float_t| Non-PF Hcal isolation within a delta R cone of 0.3 with electron pt > 35 GeV |
-| **Electron_dr03TkSumPt** | Float_t| Non-PF track isolation within a delta R cone of 0.3 with electron pt > 35 GeV |
-| **Electron_dr03TkSumPtHEEP** | Float_t| Non-PF track isolation within a delta R cone of 0.3 with electron pt > 35 GeV used in HEEP ID |
 | **Electron_dxy** | Float_t| dxy (with sign) wrt first PV, in cm |
 | **Electron_dxyErr** | Float_t| dxy uncertainty, in cm |
 | **Electron_dz** | Float_t| dz (with sign) wrt first PV, in cm |
@@ -96,23 +90,9 @@ Jump to:
 | **Electron_genPartIdx** | Short_t(index to Genpart)| Index into genParticle list for MC matching to status==1 electrons or photons |
 | **Electron_hoe** | Float_t| H over E |
 | **Electron_ip3d** | Float_t| 3D impact parameter wrt first PV, in cm |
-| **Electron_isPFcand** | Bool_t| electron is PF candidate |
-| **Electron_jetIdx** | Short_t(index to Jet)| index of the associated jet (-1 if none) |
-| **Electron_jetNDauCharged** | UChar_t| number of charged daughters of the closest jet |
-| **Electron_jetPtRelv2** | Float_t| Relative momentum of the lepton with respect to the closest jet after subtracting the lepton |
-| **Electron_jetRelIso** | Float_t| Relative isolation in matched jet (1/ptRatio-1, pfRelIso04_all if no matched jet) |
 | **Electron_lostHits** | UChar_t| number of missing inner hits |
 | **Electron_mass** | Float_t| mass |
-| **Electron_miniPFRelIso_all** | Float_t| mini PF relative isolation, total (with scaled rho*EA PU Winter22V1 corrections) |
-| **Electron_miniPFRelIso_chg** | Float_t| mini PF relative isolation, charged component |
 | **Electron_mvaHZZIso** | Float_t| HZZ MVA Iso ID score |
-| **Electron_mvaIso** | Float_t| MVA Iso ID score, Winter22V1 |
-| **Electron_mvaIso_WP80** | Bool_t| MVA Iso ID WP80, Winter22V1 |
-| **Electron_mvaIso_WP90** | Bool_t| MVA Iso ID WP90, Winter22V1 |
-| **Electron_mvaNoIso** | Float_t| MVA noIso ID score, Winter22V1 |
-| **Electron_mvaNoIso_WP80** | Bool_t| MVA noIso ID WP80, Winter22V1 |
-| **Electron_mvaNoIso_WP90** | Bool_t| MVA noIso ID WP90, Winter22V1 |
-| **Electron_mvaTTH** | Float_t| TTH MVA lepton ID score |
 | **Electron_passBDT** | Bool_t| pass H4l BDT cut |
 | **Electron_passIso** | Bool_t| always True for electrons |
 | **Electron_pdgId** | Int_t| PDG code assigned by the event reconstruction (not by MC truth) |
@@ -120,15 +100,12 @@ Jump to:
 | **Electron_pfRelIso03_all** | Float_t| PF relative isolation dR=0.3, total (with rho*EA PU Winter22V1 corrections) |
 | **Electron_pfRelIso03_chg** | Float_t| PF relative isolation dR=0.3, charged component |
 | **Electron_phi** | Float_t| phi |
-| **Electron_photonIdx** | Short_t(index to Photon)| index of the first associated photon (-1 if none) |
 | **Electron_pt** | Float_t| pT (with scale/smearing corrections) |
 | **Electron_r9** | Float_t| R9 of the supercluster, calculated with full 5x5 region |
 | **Electron_scEtOverPt** | Float_t| (supercluster transverse energy)/pt-1 |
 | **Electron_scaleDn_pt** | Float_t| scale uncertainty |
 | **Electron_scaleUp_pt** | Float_t| scale uncertainty |
 | **Electron_seedGain** | UChar_t| Gain of the seed crystal |
-| **Electron_seediEtaOriX** | Char_t| iEta or iX of seed crystal. iEta is barrel-only, iX is endcap-only. iEta runs from -85 to +85, with no crystal at iEta=0. iX runs from 1 to 100. |
-| **Electron_seediPhiOriY** | Int_t| iPhi or iY of seed crystal. iPhi is barrel-only, iY is endcap-only. iPhi runs from 1 to 360. iY runs from 1 to 100. |
 | **Electron_sieie** | Float_t| sigma_IetaIeta of the supercluster, calculated with full 5x5 region |
 | **Electron_sip3d** | Float_t| 3D impact parameter significance wrt first PV, in cm |
 | **Electron_smearDn_pt** | Float_t| smearing uncertainty |
@@ -136,8 +113,6 @@ Jump to:
 | **Electron_svIdx** | Short_t(index to Sv)| index of matching secondary vertex |
 | **Electron_tightCharge** | UChar_t| Tight charge criteria (0:none, 1:isGsfScPixChargeConsistent, 2:isGsfCtfScPixChargeConsistent) |
 | **Electron_uncorrected_pt** | Float_t| original (uncorrected) pT |
-| **Electron_vidNestedWPBitmap** | Int_t| VID compressed bitmap (MinPtCut,GsfEleSCEtaMultiRangeCut,GsfEleEBEECut,GsfEleEBEECut,GsfEleEBEECut,GsfEleHadronicOverEMEnergyScaledCut,GsfEleEBEECut,GsfEleRelPFIsoScaledCut,GsfEleConversionVetoCut,GsfEleMissingHitsCut), 3 bits per cut |
-| **Electron_vidNestedWPBitmapHEEP** | Int_t| VID compressed bitmap (MinPtCut,GsfEleSCEtaMultiRangeCut,GsfEleEBEECut,GsfEleEBEECut,GsfEleFull5x5SigmaIEtaIEtaWithSatCut,GsfEleFull5x5E2x5OverE5x5WithSatCut,GsfEleHadronicOverEMLinearCut,GsfEleTrkPtIsoCut,GsfEleEmHadD1IsoRhoCut,GsfEleDxyCut,GsfEleMissingHitsCut,GsfEleEcalDrivenCut), 1 bits per cut |
 | **nElectron** | Int_t| slimmedElectrons after basic selection (pt > 5 ) |
 
 ### <a id='fiddressedleps'></a>FidDressedLeps [<sup>[back to top]</sup>](#events-tree-content)
@@ -354,9 +329,6 @@ Jump to:
 | **Jet_HF_ScaleDn_pt** | Float_t| Jet_HF_ScaleDn_pt[nJet]/F |
 | **Jet_HF_ScaleUp_mass** | Float_t| Jet_HF_ScaleUp_mass[nJet]/F |
 | **Jet_HF_ScaleUp_pt** | Float_t| Jet_HF_ScaleUp_pt[nJet]/F |
-| **Jet_PNetRegPtRawCorr** | Float_t| ParticleNet universal flavor-aware visible pT regression (no neutrinos), correction relative to raw jet pT |
-| **Jet_PNetRegPtRawCorrNeutrino** | Float_t| ParticleNet universal flavor-aware pT regression neutrino correction, relative to visible. To apply full regression, multiply raw jet pT by both PNetRegPtRawCorr and PNetRegPtRawCorrNeutrino. |
-| **Jet_PNetRegPtRawRes** | Float_t| ParticleNet universal flavor-aware jet pT resolution estimator, (q84 - q16)/2 |
 | **Jet_RelativeBal_ScaleDn_mass** | Float_t| Jet_RelativeBal_ScaleDn_mass[nJet]/F |
 | **Jet_RelativeBal_ScaleDn_pt** | Float_t| Jet_RelativeBal_ScaleDn_pt[nJet]/F |
 | **Jet_RelativeBal_ScaleUp_mass** | Float_t| Jet_RelativeBal_ScaleUp_mass[nJet]/F |
@@ -365,23 +337,13 @@ Jump to:
 | **Jet_RelativeSample_2022EE_ScaleDn_pt** | Float_t| Jet_RelativeSample_2022EE_ScaleDn_pt[nJet]/F |
 | **Jet_RelativeSample_2022EE_ScaleUp_mass** | Float_t| Jet_RelativeSample_2022EE_ScaleUp_mass[nJet]/F |
 | **Jet_RelativeSample_2022EE_ScaleUp_pt** | Float_t| Jet_RelativeSample_2022EE_ScaleUp_pt[nJet]/F |
+| **Jet_ZZId** | Bool_t| jet passes ID criteria |
 | **Jet_ZZLepEF** | Float_t| Fraction of jet pt carried by the vetoing leptons or FSR photons |
-| **Jet_ZZMask** | Bool_t| jet is vetoed by selected leptons or FSR photons |
+| **Jet_ZZMask** | UChar_t| jet is vetoed by selected leptons or FSR photons. Bit array: bit 0=any P lep, 1=F in ZL, 2=F in SS CR, 3=F in 2P2F, 4=F in 3P1F |
 | **Jet_area** | Float_t| jet catchment area, for JECs |
 | **Jet_btagDeepFlavB** | Float_t| DeepJet b+bb+lepb tag discriminator |
-| **Jet_btagDeepFlavCvB** | Float_t| DeepJet c vs b+bb+lepb discriminator |
-| **Jet_btagDeepFlavCvL** | Float_t| DeepJet c vs uds+g discriminator |
-| **Jet_btagDeepFlavQG** | Float_t| DeepJet g vs uds discriminator |
 | **Jet_btagPNetB** | Float_t| ParticleNet b vs. udscg |
-| **Jet_btagPNetCvB** | Float_t| ParticleNet c vs. b |
-| **Jet_btagPNetCvL** | Float_t| ParticleNet c vs. udsg |
-| **Jet_btagPNetQvG** | Float_t| ParticleNet q (udsbc) vs. g |
-| **Jet_btagPNetTauVJet** | Float_t| ParticleNet tau vs. jet |
 | **Jet_btagRobustParTAK4B** | Float_t| RobustParTAK4 b+bb+lepb tag discriminator |
-| **Jet_btagRobustParTAK4CvB** | Float_t| RobustParTAK4 c vs b+bb+lepb discriminator |
-| **Jet_btagRobustParTAK4CvL** | Float_t| RobustParTAK4 c vs uds+g discriminator |
-| **Jet_btagRobustParTAK4QG** | Float_t| RobustParTAK4 g vs uds discriminator |
-| **Jet_btagSF** | Float_t| B-tagging scale factor for the jet |
 | **Jet_chEmEF** | Float_t| charged Electromagnetic Energy Fraction |
 | **Jet_chHEF** | Float_t| charged Hadron Energy Fraction |
 | **Jet_correlatedDn_btagSF** | Float_t| B-tagging scale factor for the jet, down variation, correlated |
@@ -393,19 +355,13 @@ Jump to:
 | **Jet_eta** | Float_t| eta |
 | **Jet_genJetIdx** | Short_t(index to Genjet)| index of matched gen jet |
 | **Jet_hadronFlavour** | UChar_t| flavour from hadron ghost clustering |
-| **Jet_hfadjacentEtaStripsSize** | Int_t| eta size of the strips next to the central tower strip in HF (noise discriminating variable) |
-| **Jet_hfcentralEtaStripSize** | Int_t| eta size of the central tower strip in HF (noise discriminating variable) |
-| **Jet_hfsigmaEtaEta** | Float_t| sigmaEtaEta for HF jets (noise discriminating variable) |
-| **Jet_hfsigmaPhiPhi** | Float_t| sigmaPhiPhi for HF jets (noise discriminating variable) |
 | **Jet_isBtagged** | Bool_t| Whether the jet is b-tagged according to the particleNet tagger |
 | **Jet_isBtaggedwithSF** | Bool_t| Whether the jet is b-tagged according to the particleNet tagger, after applying SF |
-| **Jet_jetId** | UChar_t| Corrected Jet ID based on manual recipe for NanoAODv12 |
-| **Jet_jetIdOriginal** | UChar_t| Original Jet ID from NanoAOD |
+| **Jet_jetId** | UChar_t| Jet ID flag: bit2 is tight, bit3 is tightLepVeto (updated according to JME recipe) |
 | **Jet_mass** | Float_t| mass (with JES/JER corrections) |
 | **Jet_muEF** | Float_t| muon Energy Fraction |
 | **Jet_muonIdx1** | Short_t(index to Muon)| index of first matching muon |
 | **Jet_muonIdx2** | Short_t(index to Muon)| index of second matching muon |
-| **Jet_muonSubtrFactor** | Float_t| 1-(muon-subtracted raw pt)/(raw pt) |
 | **Jet_nConstituents** | UChar_t| Number of particles in the jet |
 | **Jet_nElectrons** | UChar_t| number of electrons in the jet |
 | **Jet_nMuons** | UChar_t| number of muons in the jet |
@@ -441,16 +397,13 @@ Jump to:
 | - | - | - |
 | **JetSubleadingIdx** | Short_t(index to Jetsubleading)| index of subleading jet after cleaning |
 
-### <a id='kfactor'></a>KFactor [<sup>[back to top]</sup>](#events-tree-content)
-| Object property | Type | Description |
-| - | - | - |
-| **KFactor_EW_qqZZ_Weight** | Float_t| EW k-factor for qqZZ |
-
 ### <a id='lhemela'></a>LHEMela [<sup>[back to top]</sup>](#events-tree-content)
 | Object property | Type | Description |
 | - | - | - |
+| **LHEMela_P_GG_SIG_ghg2_1_ghz1_1_JHUGen_P_Constant** | Float_t| User-defined LHE-level probability |
 | **LHEMela_Phi** | Float_t| In the Higgs" rest frame, phi is the angle between the planes formed by the decay products of the two Z bosons. |
 | **LHEMela_Phi1** | Float_t| In the Higgs" rest frame, phi_1 is the angle between the decay plane of Z1 and the beamline. |
+| **LHEMela_ZZmass** | Float_t| Generated m4l at LHE level. |
 | **LHEMela_costheta1** | Float_t| In the Higgs" rest frame, theta_1 is the angle between the momentum of Z1 and the momentum of one of its decay products. |
 | **LHEMela_costheta2** | Float_t| In the Higgs" rest frame, theta_2 is the angle between the momentum of Z2 and the momentum of one of its decay products. |
 | **LHEMela_costhetastar** | Float_t| In the Higgs" rest frame, theta_star is the angle between the beamline and the momentum of one of the Higgs" decay products. |
@@ -535,52 +488,27 @@ Jump to:
 | **Muon_isPFcand** | Bool_t| muon is PF candidate |
 | **Muon_isStandalone** | Bool_t| muon is a standalone muon |
 | **Muon_isTracker** | Bool_t| muon is tracker muon |
-| **Muon_jetIdx** | Short_t(index to Jet)| index of the associated jet (-1 if none) |
-| **Muon_jetNDauCharged** | UChar_t| number of charged daughters of the closest jet |
-| **Muon_jetPtRelv2** | Float_t| Relative momentum of the lepton with respect to the closest jet after subtracting the lepton |
-| **Muon_jetRelIso** | Float_t| Relative isolation in matched jet (1/ptRatio-1, pfRelIso04_all if no matched jet) |
 | **Muon_looseId** | Bool_t| muon is loose muon |
 | **Muon_mass** | Float_t| mass |
-| **Muon_mediumId** | Bool_t| cut-based ID, medium WP |
-| **Muon_mediumPromptId** | Bool_t| cut-based ID, medium prompt WP |
-| **Muon_miniIsoId** | UChar_t| MiniIso ID from miniAOD selector (1=MiniIsoLoose, 2=MiniIsoMedium, 3=MiniIsoTight, 4=MiniIsoVeryTight) |
-| **Muon_miniPFRelIso_all** | Float_t| mini PF relative isolation, total (with scaled rho*EA PU corrections) |
-| **Muon_miniPFRelIso_chg** | Float_t| mini PF relative isolation, charged component |
-| **Muon_multiIsoId** | UChar_t| MultiIsoId from miniAOD selector (1=MultiIsoLoose, 2=MultiIsoMedium) |
 | **Muon_mvaLowPt** | Float_t| Low pt muon ID score |
-| **Muon_mvaMuID** | Float_t| MVA-based ID score  |
-| **Muon_mvaMuID_WP** | UChar_t| MVA-based ID selector WPs (1=MVAIDwpMedium,2=MVAIDwpTight) |
-| **Muon_mvaTTH** | Float_t| TTH MVA lepton ID score |
 | **Muon_nStations** | UChar_t| number of matched stations with default arbitration (segment & track) |
 | **Muon_nTrackerLayers** | UChar_t| number of layers in the tracker |
 | **Muon_passID** | Bool_t| pass H4l muon ID |
 | **Muon_passIso** | Bool_t| Pass ZZ isolation cut |
 | **Muon_pdgId** | Int_t| PDG code assigned by the event reconstruction (not by MC truth) |
-| **Muon_pfIsoId** | UChar_t| PFIso ID from miniAOD selector (1=PFIsoVeryLoose, 2=PFIsoLoose, 3=PFIsoMedium, 4=PFIsoTight, 5=PFIsoVeryTight, 6=PFIsoVeryVeryTight) |
 | **Muon_pfRelIso03FsrCorr** | Float_t| FSR-subtracted pfRelIso03 |
 | **Muon_pfRelIso03_all** | Float_t| PF relative isolation dR=0.3, total (deltaBeta corrections) |
 | **Muon_pfRelIso03_chg** | Float_t| PF relative isolation dR=0.3, charged component |
-| **Muon_pfRelIso04_all** | Float_t| PF relative isolation dR=0.4, total (deltaBeta corrections) |
 | **Muon_phi** | Float_t| phi |
 | **Muon_pt** | Float_t| pT (with scale/smearing corrections) |
 | **Muon_ptErr** | Float_t| ptError of the muon track |
-| **Muon_puppiIsoId** | UChar_t| PuppiIsoId from miniAOD selector (1=Loose, 2=Medium, 3=Tight) |
 | **Muon_scaleDn_pt** | Float_t| scale uncertainty |
 | **Muon_scaleUp_pt** | Float_t| scale uncertainty |
 | **Muon_segmentComp** | Float_t| muon segment compatibility |
 | **Muon_sip3d** | Float_t| 3D impact parameter significance wrt first PV |
 | **Muon_smearDn_pt** | Float_t| smearing uncertainty |
 | **Muon_smearUp_pt** | Float_t| smearing uncertainty |
-| **Muon_softId** | Bool_t| soft cut-based ID |
-| **Muon_softMva** | Float_t| soft MVA ID score |
-| **Muon_softMvaId** | Bool_t| soft MVA ID |
 | **Muon_svIdx** | Short_t(index to Sv)| index of matching secondary vertex |
-| **Muon_tightCharge** | UChar_t| Tight charge criterion using pterr/pt of muonBestTrack (0:fail, 2:pass) |
-| **Muon_tightId** | Bool_t| cut-based ID, tight WP |
-| **Muon_tkIsoId** | UChar_t| TkIso ID (1=TkIsoLoose, 2=TkIsoTight) |
-| **Muon_tkRelIso** | Float_t| Tracker-based relative isolation dR=0.3 for highPt, trkIso/tunePpt |
-| **Muon_triggerIdLoose** | Bool_t| TriggerIdLoose ID |
-| **Muon_tunepRelPt** | Float_t| TuneP relative pt, tunePpt/pt |
 | **Muon_uncorrected_pt** | Float_t| original (uncorrected) pT |
 | **nMuon** | Int_t| slimmedMuons after basic selection (pt > 15 \|\| (pt > 3 && (passed("CutBasedIdLoose") \|\| passed("SoftCutBasedId") \|\| passed("SoftMvaId") \|\| passed("CutBasedIdGlobalHighPt") \|\| passed("CutBasedIdTrkHighPt")))) |
 
@@ -624,22 +552,18 @@ Jump to:
 | Object property | Type | Description |
 | - | - | - |
 | **ZLLCand_KD** | Float_t| ZLLCand_KD[nZLLCand]/F |
-| **ZLLCand_P_HadWH_SIG_ghw1_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZLLCand_P_HadWH_SIG_ghw1_1_JHUGen_JECNominal_mavjj** | Float_t| User-defined mavjj probability |
-| **ZLLCand_P_HadWH_SIG_ghw1_1_JHUGen_JECNominal_mavjj_true** | Float_t| User-defined mavjj_true probability |
-| **ZLLCand_P_HadZH_SIG_ghz1_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZLLCand_P_HadZH_SIG_ghz1_1_JHUGen_JECNominal_mavjj** | Float_t| User-defined mavjj probability |
-| **ZLLCand_P_HadZH_SIG_ghz1_1_JHUGen_JECNominal_mavjj_true** | Float_t| User-defined mavjj_true probability |
-| **ZLLCand_P_JJQCD_SIG_ghg2_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZLLCand_P_JJVBF_SIG_ghv1_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZLLCand_P_JQCD_SIG_ghg2_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZLLCand_P_JVBF_SIG_ghv1_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZLLCand_P_JVBF_SIG_ghv1_1_JHUGen_JECNominal_aux** | Float_t| User-defined auxiliary probability |
+| **ZLLCand_P_GG_SIG_ghg2_1_ghz1_1_JHUGen** | Float_t| p_GG_SIG_ghg2_1_ghz1_1_JHUGen probability for KD |
+| **ZLLCand_P_QQB_BKG_MCFM** | Float_t| p_QQB_BKG_MCFM probability for Kinematic discriminant |
 | **ZLLCand_P_m4l_BKG** | Float_t| User-defined Reco-level probability |
 | **ZLLCand_P_m4l_BKG_ScaleDown** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Scale uncertainties down |
 | **ZLLCand_P_m4l_BKG_ScaleUp** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Scale uncertainties up |
 | **ZLLCand_P_m4l_BKG_SystDown** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Systematic uncertainties down |
 | **ZLLCand_P_m4l_BKG_SystUp** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Systematic uncertainties up |
+| **ZLLCand_P_m4l_SIG** | Float_t| User-defined Reco-level probability |
+| **ZLLCand_P_m4l_SIG_ScaleDown** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Scale uncertainties down |
+| **ZLLCand_P_m4l_SIG_ScaleUp** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Scale uncertainties up |
+| **ZLLCand_P_m4l_SIG_SystDown** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Systematic uncertainties down |
+| **ZLLCand_P_m4l_SIG_SystUp** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Systematic uncertainties up |
 | **ZLLCand_Phi** | Float_t| ZLLCand_Phi[nZLLCand]/F |
 | **ZLLCand_Phi1** | Float_t| ZLLCand_Phi1[nZLLCand]/F |
 | **ZLLCand_Z1flav** | Int_t| ZLLCand_Z1flav[nZLLCand]/I |
@@ -686,23 +610,17 @@ Jump to:
 | - | - | - |
 | **ZZCand_KD** | Float_t| Kinematic discriminant for the choice of best candidate |
 | **ZZCand_P_GG_SIG_ghg2_1_ghz1_1_JHUGen** | Float_t| p_GG_SIG_ghg2_1_ghz1_1_JHUGen probability for KD |
-| **ZZCand_P_HadWH_SIG_ghw1_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZZCand_P_HadWH_SIG_ghw1_1_JHUGen_JECNominal_mavjj** | Float_t| User-defined mavjj probability |
-| **ZZCand_P_HadWH_SIG_ghw1_1_JHUGen_JECNominal_mavjj_true** | Float_t| User-defined mavjj_true probability |
-| **ZZCand_P_HadZH_SIG_ghz1_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZZCand_P_HadZH_SIG_ghz1_1_JHUGen_JECNominal_mavjj** | Float_t| User-defined mavjj probability |
-| **ZZCand_P_HadZH_SIG_ghz1_1_JHUGen_JECNominal_mavjj_true** | Float_t| User-defined mavjj_true probability |
-| **ZZCand_P_JJQCD_SIG_ghg2_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZZCand_P_JJVBF_SIG_ghv1_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZZCand_P_JQCD_SIG_ghg2_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZZCand_P_JVBF_SIG_ghv1_1_JHUGen_JECNominal** | Float_t| User-defined Reco-level probability |
-| **ZZCand_P_JVBF_SIG_ghv1_1_JHUGen_JECNominal_aux** | Float_t| User-defined auxiliary probability |
 | **ZZCand_P_QQB_BKG_MCFM** | Float_t| p_QQB_BKG_MCFM probability for Kinematic discriminant |
 | **ZZCand_P_m4l_BKG** | Float_t| User-defined Reco-level probability |
 | **ZZCand_P_m4l_BKG_ScaleDown** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Scale uncertainties down |
 | **ZZCand_P_m4l_BKG_ScaleUp** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Scale uncertainties up |
 | **ZZCand_P_m4l_BKG_SystDown** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Systematic uncertainties down |
 | **ZZCand_P_m4l_BKG_SystUp** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Systematic uncertainties up |
+| **ZZCand_P_m4l_SIG** | Float_t| User-defined Reco-level probability |
+| **ZZCand_P_m4l_SIG_ScaleDown** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Scale uncertainties down |
+| **ZZCand_P_m4l_SIG_ScaleUp** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Scale uncertainties up |
+| **ZZCand_P_m4l_SIG_SystDown** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Systematic uncertainties down |
+| **ZZCand_P_m4l_SIG_SystUp** | Float_t| User-defined {self.ModuleContext}-level m4l probability with Systematic uncertainties up |
 | **ZZCand_Phi** | Float_t| ZZCand_Phi[nZZCand]/F |
 | **ZZCand_Phi1** | Float_t| ZZCand_Phi1[nZZCand]/F |
 | **ZZCand_Z1flav** | Int_t| Product of the pdgIds of the 2 Z1 daughters |
@@ -714,7 +632,6 @@ Jump to:
 | **ZZCand_Z2l2Idx** | Short_t(index to Z2L2)| Index of 2nd Z2 daughter in the Electron+Muon merged collection |
 | **ZZCand_Z2mass** | Float_t| Z2 mass |
 | **ZZCand_Z2sumpt** | Float_t| sum of Z2 daughter pts (used in the choice of best candidate) |
-| **ZZCand_categoryMor18** | Short_t| Categorization |
 | **ZZCand_costheta1** | Float_t| ZZCand_costheta1[nZZCand]/F |
 | **ZZCand_costheta2** | Float_t| ZZCand_costheta2[nZZCand]/F |
 | **ZZCand_costhetastar** | Float_t| ZZCand_costhetastar[nZZCand]/F |
@@ -743,6 +660,11 @@ Jump to:
 | Object property | Type | Description |
 | - | - | - |
 | **bestCandIdx** | Short_t(index to Bestcand)| Index of seleced ZZCand candidate in the event |
+
+### <a id='bestz'></a>bestZ [<sup>[back to top]</sup>](#events-tree-content)
+| Object property | Type | Description |
+| - | - | - |
+| **bestZ_dataMCWeight** | Float_t| data/MC efficiency correction weight for best Z in the event |
 
 ### <a id='bestzidx'></a>bestZIdx [<sup>[back to top]</sup>](#events-tree-content)
 | Object property | Type | Description |

@@ -135,31 +135,21 @@ class weightFiller(Module):
 
         ### QCD weights for ggH, ggZZ
         if self.APPLY_K_NNLOQCD_ZZGG :
-            KFactor_QCD_ggZZ_Nominal = self.spkfactor_ggzz[0](event.LHEMela_ZZmass)
+            LHEZZmass = max(70.,event.LHEMela_ZZmass)
+            KFactor_QCD_ggZZ_Nominal = self.spkfactor_ggzz[0](LHEZZmass)
 
-            KFactor_QCD_ggZZ_PDF = self.spkfactor_ggzz[1](event.LHEMela_ZZmass)
-            KFactor_QCD_ggZZ_aS = self.spkfactor_ggzz[2](event.LHEMela_ZZmass)
-            KFactor_QCD_ggZZ_QCD = self.spkfactor_ggzz[3](event.LHEMela_ZZmass)
+            KFactor_QCD_ggZZ_PDF = self.spkfactor_ggzz[1](LHEZZmass)
+            KFactor_QCD_ggZZ_aS = self.spkfactor_ggzz[2](LHEZZmass)
+            KFactor_QCD_ggZZ_QCD = self.spkfactor_ggzz[3](LHEZZmass)
 
         if self.APPLY_K_NNLOQCD_NLOEW_ZZQQB:
-            KFactor_ZZQQB_Nominal = self.evalSpline(
-                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 0
-            )
-            KFactor_ZZQQB_QCD_up = self.evalSpline(
-                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 1
-            )
-            KFactor_ZZQQB_QCD_dn = self.evalSpline(
-                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 2
-            )
-            KFactor_ZZQQB_EW = self.evalSpline(
-                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 3
-            )
-            KFactor_ZZQQB_smoothing = self.evalSpline(
-                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 4
-            )
-            KFactor_ZZQQB_aS = self.evalSpline(
-                event.LHEMela_costhetastar,event.LHEMela_ZZmass, 5
-            )
+            LHEZZmass = max(70.,event.LHEMela_ZZmass)
+            KFactor_ZZQQB_Nominal = self.evalSpline(event.LHEMela_costhetastar,LHEZZmass, 0)
+            KFactor_ZZQQB_QCD_up = self.evalSpline(event.LHEMela_costhetastar,LHEZZmass, 1)
+            KFactor_ZZQQB_QCD_dn = self.evalSpline(event.LHEMela_costhetastar,LHEZZmass, 2)
+            KFactor_ZZQQB_EW = self.evalSpline(event.LHEMela_costhetastar,LHEZZmass, 3)
+            KFactor_ZZQQB_smoothing = self.evalSpline(event.LHEMela_costhetastar,LHEZZmass, 4)
+            KFactor_ZZQQB_aS = self.evalSpline(event.LHEMela_costhetastar,LHEZZmass, 5)
 
 
         if self.APPLY_QCD_GGF_UNCERT :

@@ -50,8 +50,8 @@ APPLY_QCD_GGF_UNCERT = getConf("APPLY_QCD_GGF_UNCERT", False)
 APPLY_K_NNLOQCD_ZZGG = getConf("APPLY_K_NNLOQCD_ZZGG", 0)
 # K factors for qqZZ
 APPLY_K_NNLOQCD_NLOEW_ZZQQB = getConf("APPLY_K_NNLOQCD_NLOEW_ZZQQB", False)
-if getConf("APPLY_K_NNLOQCD_ZZQQB") or getConf("APPLY_K_NLOEW_ZZQQB"): 
-   print("ERROR: flags 'APPLY_K_NNLOQCD_ZZQQB' and 'APPLY_K_NLOEW_ZZQQB' no longer supported")
+if getConf("APPLY_K_NNLOQCD_ZZQQB") or getConf("APPLY_K_NNLOEW_ZZQQB"): 
+   print("ERROR: flags 'APPLY_K_NNLOQCD_ZZQQB' and 'APPLY_K_NNLOEW_ZZQQB' no longer supported")
    print("Please use the new all-encompassing flag 'APPLY_K_NNLOQCD_NLOEW_ZZQQB'")
    exit(1)
 # Add separate tree with gen info for all events
