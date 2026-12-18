@@ -27,7 +27,6 @@ SampleToRun = "MC2022EE"
 #SampleToRun = "MCsync_2018Rereco_v7" # for mini vs nano sync
 #SampleToRun = "MCsync_2017UL_v9" # for mini vs nano sync
 
-
 ### Customize processing variables.
 #setConf("runMELA", False)
 #setConf("bestCandByMELA", False)
@@ -50,6 +49,7 @@ setConf("IsSIGNAL", True) # required for btagging corrections for signals; also 
 #setConf("FILTER_EVENTS", 'NoFilter') # don't skip events with no candidates
 #setConf("TRIGPASSTHROUGH", True) #don't skip events failing triggers
 #setConf("APPLYJETCORR", False)
+setConf("COMPUTE_JET_VARIATIONS_MELA", False)
 #setConf("CANDSTOSTORE",'AllWithRelaxedMuId')
 
 json = None #replace this if needed
@@ -70,15 +70,12 @@ if SampleToRun == "Data2022" :
 ################################################################################
 elif SampleToRun == "Data2024" :
     setConf("DATA_TAG","")
-    setConf("PD","MuEG")
+    setConf("PD","any")
     setConf("PROCESS_CR",True)
     setConf("PROCESS_ZL",True)
-    setConf("FILTER_EVENTS","Z")
+#    setConf("FILTER_EVENTS","Z")
     setConf("NANOVERSION",15)
     setConf("LEPTON_SETUP",2024)
-    setConf("APPLYELECORR",False)
-    setConf("APPLYMUCORR",True)
-    setConf("APPLYJETCORR",True)
     setConf("IsMC",False)
     setConf("SAMPLENAME","MuonEG2024Cv1")
     setConf("XSEC",-1.0)
@@ -201,14 +198,15 @@ elif SampleToRun == "forNanoDoc" :
     setConf("APPLYMUCORR", True)
     setConf("APPLYELECORR", True)
     setConf("APPLYJETCORR", True)
-    # setConf("APPLY_K_NNLOQCD_ZZGG", 1) # requires mcHistoryTools before weightFiller when AllEvents=true, which is not needed in practical cases
-    # setConf("APPLY_K_NNLOQCD_ZZQQB", True) # ditto
-    setConf("APPLY_K_NNLOEW_ZZQQB", True)
+    # bkg K-factors require LHEAngProbFiller to be run before weightFiller,
+    # which is incompatible with IsSIGNAL which imples ADD_ALLEVENTS
+    # setConf("APPLY_K_NNLOQCD_ZZGG", 1)
+    # setConf("APPLY_K_NNLOQCD_NLOEW_ZZQQB", True)
     setConf("APPLY_QCD_GGF_UNCERT", True)
     setConf("PROCESS_CR", True)
     setConf("PROCESS_ZL", True)
     setConf("IsSIGNAL", True) 
-    import prod.pyFragments.STXS_probs
+    import prod.pyFragments.DefaultProbs
     setConf("fileNames",["/store/mc/Run3Summer22EENanoAODv12/GluGluHtoZZto4L_M-125_TuneCP5_13p6TeV_powheg2-JHUGenV752-pythia8/NANOAODSIM/130X_mcRun3_2022_realistic_postEE_v6-v2/2540000/25c8f5ff-9de0-4a0c-9e2f-757332ad392f.root"])
     # Generate doc with: 
     # ./inspectNanoFile.py 25c8f5ff-9de0-4a0c-9e2f-757332ad392f_Skim.root --docmd ZZ4lNanoDoc.md
