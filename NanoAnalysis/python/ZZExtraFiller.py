@@ -28,6 +28,9 @@ class ZZExtraFiller(Module):
             self.fillerCR = branchCollection(wrappedOutputTree, lenVar="nZLLCand")
             self.bookExtra("ZLLCand", self.fillerCR)
 
+        if self.isMC :
+            self.out.branch("bestZ_dataMCWeight", "F", title="data/MC efficiency correction weight for best Z in the event", limitedPrecision=12)
+        
     def bookExtra(self, collName, filler) :
         filler.branch(collName+"_nExtraLep", "I",    title="number of extra leptons passing H4l full sel")
         filler.branch(collName+"_extraLep1Idx", "S", title="index of the first extra lepton (ordered by descending pT)")
@@ -61,6 +64,11 @@ class ZZExtraFiller(Module):
         self.addExtra('ZZCand', event, self.fillerSR)
         if self.processCR :
             self.addExtra('ZLLCand', event, self.fillerCR)
+
+        # best Z's data/MC weight
+        if self.isMC :
+            theZ=self.Zs[event.bestZIdx]
+            self.out.fillBranch("bestZ_dataMCWeight", self.getDataMCWeight([self.leps[theZ.l1Idx], self.leps[theZ.l2Idx]]))
 
         return True
 
@@ -109,6 +117,7 @@ class ZZExtraFiller(Module):
     def getDataMCWeight(self, leps) :
         '''Compute lepton efficiency scale factor for the selected leptons'''
 
+        # Note that lep.dataMC is set only for P leptons; it is 1. for F leptons; so we can simply multiply all of them
         dataMCWeight = 1.
         for lep in leps:
             dataMCWeight *= lep.dataMC        
