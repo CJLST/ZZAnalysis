@@ -44,7 +44,10 @@ git clone https://github.com/pianonick411/CommonLHETools
 #MELA
 git clone https://github.com/JHUGen/JHUGenMELA.git JHUGenMELA
 #(cd JHUGenMELA; git checkout -b from-v243 v2.4.3; ./setup.sh)
-(cd JHUGenMELA; git fetch origin pull/78/head:v243_PR78; git checkout v243_PR78; ./setup.sh) # Silence warnings
+(cd JHUGenMELA; git fetch origin pull/78/head:v243_PR78; git checkout v243_PR78) # Silence warnings
+(cd JHUGenMELA/MELA/COLLIER; rm setup.sh; wget https://www.cern.ch/amapane/collier/setup.sh; chmod +x setup.sh)
+(cd JHUGenMELA; ./setup.sh)
+
 
 #Set MELA inputs files as readonly, to prevent issue with FORTRAN opening them R/W by default
 (cd JHUGenMELA/MELA/data; chmod a-w input.DAT ffwarn.dat process.DAT br.sm1 br.sm2)
